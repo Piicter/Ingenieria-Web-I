@@ -1,0 +1,176 @@
+/* ===== RESET ===== */
+* { margin:0; padding:0; box-sizing:border-box; }
+
+/* ===== GENERAL ===== */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background:#141414;
+    color:#fff;
+    padding:20px;
+}
+
+header { text-align:center; margin-bottom:40px; }
+header h1 { color:#ae161e; font-size:2.5rem; }
+header p { color:#b3b3b3; }
+
+main { max-width:900px; margin:0 auto; }
+
+/* ===== FORM ===== */
+#formulario {
+    background:#1f1f1f;
+    padding:25px;
+    border-radius:8px;
+    margin-bottom:40px;
+}
+
+#formValoracion {
+    display:flex;
+    flex-direction:column;
+    gap:15px;
+}
+
+input, textarea, select, button {
+    background:#333;
+    color:#fff;
+    border:none;
+    border-radius:6px;
+    padding:10px;
+}
+
+button { cursor:pointer; }
+button:hover { background:#444; }
+
+/* ===== STARS FORM ===== */
+.estrellas {
+    display:flex;
+    justify-content:center;
+    gap:6px;
+}
+.estrellas span {
+    font-size:1.8rem;
+    cursor:pointer;
+    color:#555;
+}
+.estrellas span.activa { color:#f5c518; }
+
+/* ===== GRID ===== */
+#valoraciones {
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(200px,1fr));
+    gap:20px;
+}
+
+/* ===== CARD ===== */
+.item {
+    cursor:pointer;
+    transition:transform .2s;
+    position:relative;
+}
+.item:hover { transform:scale(1.05); }
+
+.item img {
+    width:100%;
+    height:300px;
+    object-fit:cover;
+    border-radius:6px;
+}
+
+/* ===== BADGE ===== */
+.badge {
+    position:absolute;
+    top:10px;
+    left:10px;
+    padding:4px 8px;
+    font-size:0.7rem;
+    border-radius:4px;
+    font-weight:bold;
+    opacity:0.9;
+}
+.badge.serie { background:#1f8ef1; }
+.badge.pelicula { background:#ae161e; }
+
+/* ===== MODAL BASE ===== */
+.modal {
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:1000;
+
+    /* animación fondo */
+    opacity:0;
+    transition:opacity .25s ease;
+}
+
+/* cuando está activo */
+.modal.activo {
+    display:flex;
+    opacity:1;
+}
+
+/* ===== CONTENIDO MODAL ===== */
+.modal-contenido {
+    background:#181818;
+    width:80%;
+    max-width:900px;
+    border-radius:10px;
+    padding:20px;
+    position:relative;
+
+    /* animación contenido */
+    transform:scale(0.92);
+    opacity:0;
+    transition:transform .25s ease, opacity .25s ease;
+}
+
+.modal.activo .modal-contenido {
+    transform:scale(1);
+    opacity:1;
+}
+
+#cerrarModal {
+    position:absolute;
+    top:10px;
+    right:15px;
+    cursor:pointer;
+    font-size:1.5rem;
+}
+
+/* ===== MODAL GRID ===== */
+.modal-grid {
+    display:grid;
+    grid-template-columns:300px 1fr;
+    gap:20px;
+}
+
+.modal-grid img {
+    width:100%;
+    border-radius:8px;
+}
+
+.modal-info {
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+
+/* ===== COLORES ESTRELLAS ===== */
+.stars-5 { color:#2ecc71; } /* verde césped */
+.stars-4 { color:#7bed9f; } /* verde lima */
+.stars-3 { color:#f1c40f; } /* amarillo */
+.stars-2 { color:#e67e22; } /* naranja */
+.stars-1 { color:#e74c3c; } /* rojo */
+
+/* ===== BOTONES ===== */
+.acciones {
+    display:flex;
+    gap:10px;
+}
+
+@media(max-width:700px){
+    .modal-grid {
+        grid-template-columns:1fr;
+    }
+}
